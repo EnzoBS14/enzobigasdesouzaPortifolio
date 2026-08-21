@@ -3,7 +3,7 @@
    Portfólio de Enzo Bigas de Souza
    ========================================================= */
 
-/* ---------- Tokens de design (tema claro por padrão) ---------- */
+
 :root {
   --bg: #E8E1CF;
   --surface: #F5F0E4;
@@ -23,7 +23,7 @@
   --sombra: 0 6px 18px rgba(34, 39, 31, 0.12);
 }
 
-/* Tema escuro: alternado via atributo data-theme no <html> (ver script.js) */
+
 [data-theme="dark"] {
   --bg: #14181A;
   --surface: #1C2220;
@@ -38,7 +38,7 @@
   --sombra: 0 6px 18px rgba(0, 0, 0, 0.45);
 }
 
-/* ---------- Reset básico ---------- */
+
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
@@ -52,7 +52,7 @@ body {
 img { max-width: 100%; display: block; }
 a { color: var(--teal); }
 
-/* Respeita usuários que preferem menos movimento */
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { animation: none !important; transition: none !important; }
@@ -120,7 +120,7 @@ h1, h2, h3 {
   justify-content: space-between;
 }
 
-/* Selo circular usado como "logo" */
+
 .logo-stamp { text-decoration: none; }
 .stamp-ring {
   display: inline-flex;
@@ -171,7 +171,7 @@ h1, h2, h3 {
 }
 .theme-toggle:hover { border-color: var(--teal); }
 
-/* Botão hamburguer (some em telas grandes) */
+
 .menu-toggle {
   display: none;
   flex-direction: column;
@@ -213,7 +213,7 @@ h1, h2, h3 {
 }
 .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
 
-/* Selo grande decorativo do hero: remete a um carimbo de "documento validado" */
+
 .hero-seal { flex-shrink: 0; }
 .seal {
   width: 170px; height: 170px;
@@ -264,7 +264,7 @@ h1, h2, h3 {
   font-weight: 600;
 }
 
-/* ---- Formação: lista tipo "livro de registros" ---- */
+
 .lista-formacao {
   list-style: none;
   margin: 0; padding: 0;
@@ -292,7 +292,7 @@ h1, h2, h3 {
 }
 .selo-andamento { background: var(--amber); }
 
-/* ---- Portfólio: cartas de jogo ---- */
+
 .grid-portfolio {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -304,7 +304,7 @@ h1, h2, h3 {
   border: 1px solid var(--linha);
   padding: 1.5rem;
   box-shadow: var(--sombra);
-  /* canto recortado, como uma carta de jogo */
+  
   clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
   transition: transform 0.2s ease;
 }
@@ -351,7 +351,7 @@ h1, h2, h3 {
   outline-offset: 1px;
   border-color: var(--teal);
 }
-/* Estado de erro, aplicado via JavaScript */
+
 .campo.invalido input, .campo.invalido textarea { border-color: var(--stamp); }
 .erro {
   color: var(--stamp);
