@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<!-- Atividade Prática - Fundamentos da Programação Web - UNINTER -->
+<!-- Portfólio pessoal (Single Page) de Enzo Bigas de Souza -->
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enzo Bigas de Souza — Portfólio</title>
+  <meta name="description" content="Portfólio pessoal de Enzo Bigas de Souza: formação, projetos e contato.">
+
+  <!-- Fontes: uma pixelada (referência a jogos) para selos/etiquetas e uma slab séria (referência a documentos de cartório) para títulos -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Zilla+Slab:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===================== CABEÇALHO / MENU FIXO ===================== -->
+  <!-- Menu visível em todas as seções, navegação por âncoras (#id) -->
+  <header class="site-header" id="topo">
+    <div class="header-inner">
+      <a href="#topo" class="logo-stamp" aria-label="Voltar ao topo">
+        <span class="stamp-ring">EBS</span>
+      </a>
+
+      <!-- Botão hamburguer, visível apenas em telas pequenas (JS alterna a classe "aberto") -->
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="menuPrincipal">
+        <span></span><span></span><span></span>
+        <span class="sr-only">Abrir menu</span>
+      </button>
+
+      <nav class="menu-principal" id="menuPrincipal">
+        <a href="#sobre">Sobre mim</a>
+        <a href="#formacao">Formação</a>
+        <a href="#portfolio">Portfólio</a>
+        <a href="#contato">Contato</a>
+
+        <!-- Botão de alternância de tema claro/escuro -->
+        <button id="themeToggle" class="theme-toggle" type="button" aria-pressed="false">
+          <span class="theme-icon" aria-hidden="true">☾</span>
+          <span class="theme-label">Modo escuro</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== HERO ===================== -->
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">Ficha de apresentação</p>
+        <h1>Enzo Bigas <span>de Souza</span></h1>
+        <p class="hero-tagline">Cartório por ofício. Jogos, arte e tecnologia por vocação.</p>
+        <div class="hero-actions">
+          <a href="#portfolio" class="btn btn-primary">Ver portfólio</a>
+          <a href="#contato" class="btn btn-outline">Falar comigo</a>
+        </div>
+      </div>
+
+      <!-- Selo/carimbo decorativo: elemento de assinatura do design, remete a "documento validado" -->
+      <div class="hero-seal" aria-hidden="true">
+        <div class="seal">
+          <span>VALIDADO</span>
+          <span class="seal-star">★</span>
+          <span>PORTFÓLIO</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SOBRE MIM ===================== -->
+    <section id="sobre" class="secao secao-alt">
+      <div class="secao-inner">
+        <p class="eyebrow">01 · Sobre mim</p>
+        <h2>Quem é Enzo</h2>
+        <div class="sobre-grid">
+          <p class="sobre-texto">
+            Trabalho em cartório no dia a dia — um universo de precisão, prazos e documentos
+            bem carimbados. Fora do balcão, meu tempo é dividido entre arte, jogos e tecnologia:
+            gosto de desenhar, experimentar pixel art, montar modelos 3D e pensar em mecânicas
+            de jogos novos. É esse cruzamento entre o formal e o lúdico que guia os projetos
+            que apresento aqui.
+          </p>
+          <ul class="tags-hobbies">
+            <li>🖋️ Cartório</li>
+            <li>🎨 Arte &amp; Pixel Art</li>
+            <li>🎲 Jogos</li>
+            <li>🧩 Modelagem 3D</li>
+            <li>💻 Tecnologia</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FORMAÇÃO ===================== -->
+    <section id="formacao" class="secao">
+      <div class="secao-inner">
+        <p class="eyebrow">02 · Formação</p>
+        <h2>Trajetória de estudos</h2>
+
+        <!-- Lista estilizada como um "livro de registros" -->
+        <ul class="lista-formacao">
+          <li>
+            <span class="selo-status">Concluído</span>
+            <div>
+              <h3>Jogos Digitais</h3>
+              <p>Formação superior voltada ao desenvolvimento e design de jogos.</p>
+            </div>
+          </li>
+          <li>
+            <span class="selo-status selo-andamento">Em andamento</span>
+            <div>
+              <h3>Análise e Desenvolvimento de Sistemas</h3>
+              <p>Curso superior em andamento, aprofundando a base técnica em programação e sistemas.</p>
+            </div>
+          </li>
+          <li>
+            <span class="selo-status">Diploma</span>
+            <div>
+              <h3>Inglês</h3>
+              <p>Diploma de proficiência em língua inglesa.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== PORTFÓLIO ===================== -->
+    <section id="portfolio" class="secao secao-alt">
+      <div class="secao-inner">
+        <p class="eyebrow">03 · Portfólio</p>
+        <h2>Projetos</h2>
+        <p class="secao-intro">
+          Uma seleção de trabalhos em que atuei com ideias de design de jogos, arte, pixel art
+          e modelagem 3D.
+        </p>
+
+        <!-- Cada projeto em um "card de jogo", com cantos recortados lembrando uma carta -->
+        <div class="grid-portfolio">
+          <article class="card-projeto card-destaque">
+            <span class="card-etiqueta">Ideia original</span>
+            <h3>Tapa Certo</h3>
+            <p>
+              Jogo de tabuleiro no qual assinei a ideia central e o conceito de jogo,
+              trabalhando o design da mecânica desde o rascunho inicial.
+            </p>
+            
+            <a href="#" class="card-link">Ver detalhes →</a>
+          </article>
+
+          <article class="card-projeto">
+            <span class="card-etiqueta">Arte &amp; Pixel Art</span>
+            <h3>Projeto 02</h3>
+            <p>Responsável pela direção de arte e pelas ilustrações em pixel art.</p>
+            <a href="#" class="card-link">Ver detalhes →</a>
+          </article>
+
+          <article class="card-projeto">
+            <span class="card-etiqueta">Modelagem 3D</span>
+            <h3>Projeto 03</h3>
+            <p>Responsável pela modelagem 3D dos elementos visuais do jogo.</p>
+            <a href="#" class="card-link">Ver detalhes →</a>
+          </article>
+
+          <article class="card-projeto">
+            <span class="card-etiqueta">Arte &amp; Modelagem 3D</span>
+            <h3>Projeto 04</h3>
+            <p>Atuação conjunta em arte 2D e modelagem 3D para os assets do projeto.</p>
+            <a href="#" class="card-link">Ver detalhes →</a>
+          </article>
+        </div>
+        <p class="portfolio-nota">
+      </div>
+    </section>
+
+    <!-- ===================== CONTATO ===================== -->
+    <section id="contato" class="secao">
+      <div class="secao-inner secao-inner-estreita">
+        <p class="eyebrow">04 · Contato</p>
+        <h2>Vamos conversar</h2>
+        <p class="secao-intro">
+          Preencha o formulário abaixo ou escreva diretamente para
+          <a href="mailto:bidasenzo@gmail.com">bidasenzo@gmail.com</a>.
+        </p>
+
+      
+        <form id="formContato" class="form-contato" novalidate>
+          <div class="campo">
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" name="nome" placeholder="Seu nome completo">
+            <span class="erro" id="erroNome"></span>
+          </div>
+
+          <div class="campo">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" placeholder="usuario@dominio.com">
+            <span class="erro" id="erroEmail"></span>
+          </div>
+
+          <div class="campo">
+            <label for="mensagem">Mensagem</label>
+            <textarea id="mensagem" name="mensagem" rows="5" placeholder="Escreva sua mensagem"></textarea>
+            <span class="erro" id="erroMensagem"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Enviar mensagem</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== MODAL DE CONFIRMAÇÃO ===================== -->
+
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+      <div class="modal-selo">✓</div>
+      <h3 id="modalTitulo">Mensagem enviada com sucesso!</h3>
+      <p>Obrigado pelo contato. Retorno o mais breve possível.</p>
+      <button type="button" class="btn btn-primary" id="modalFechar">Fechar</button>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-selo">EBS</div>
+    <p>&copy; <span id="anoAtual"></span> Enzo Bigas de Souza. Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

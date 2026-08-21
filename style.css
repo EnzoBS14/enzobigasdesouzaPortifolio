@@ -1,0 +1,449 @@
+/* =========================================================
+   Atividade Prática - Fundamentos da Programação Web
+   Portfólio de Enzo Bigas de Souza
+   ========================================================= */
+
+/* ---------- Tokens de design (tema claro por padrão) ---------- */
+:root {
+  --bg: #E8E1CF;
+  --surface: #F5F0E4;
+  --ink: #22271F;
+  --ink-suave: #52584C;
+  --linha: #C9BFA4;
+
+  --teal: #2F6E5C;
+  --amber: #C98A2C;
+  --stamp: #B14A3B;
+
+  --font-display: 'Zilla Slab', serif;
+  --font-pixel: 'Press Start 2P', monospace;
+  --font-body: 'Source Sans 3', sans-serif;
+
+  --raio: 4px;
+  --sombra: 0 6px 18px rgba(34, 39, 31, 0.12);
+}
+
+/* Tema escuro: alternado via atributo data-theme no <html> (ver script.js) */
+[data-theme="dark"] {
+  --bg: #14181A;
+  --surface: #1C2220;
+  --ink: #ECE6D6;
+  --ink-suave: #B7B29E;
+  --linha: #333B36;
+
+  --teal: #49B79B;
+  --amber: #E3AC4E;
+  --stamp: #E07A5F;
+
+  --sombra: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- Reset básico ---------- */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+img { max-width: 100%; display: block; }
+a { color: var(--teal); }
+
+/* Respeita usuários que preferem menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation: none !important; transition: none !important; }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  margin: 0 0 0.5em;
+  color: var(--ink);
+}
+
+.eyebrow {
+  font-family: var(--font-pixel);
+  font-size: 0.65rem;
+  letter-spacing: 0.05em;
+  color: var(--stamp);
+  margin: 0 0 0.8em;
+}
+
+.secao-intro { color: var(--ink-suave); max-width: 60ch; }
+
+/* ---------- Botões ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.75em 1.4em;
+  border-radius: var(--raio);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 2px solid transparent;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { background: var(--teal); color: #fff; }
+.btn-primary:hover { background: var(--stamp); }
+.btn-outline { border-color: var(--ink); color: var(--ink); background: transparent; }
+.btn-outline:hover { border-color: var(--teal); color: var(--teal); }
+
+/* =========================================================
+   CABEÇALHO / MENU FIXO
+   ========================================================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--surface);
+  border-bottom: 2px solid var(--linha);
+}
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Selo circular usado como "logo" */
+.logo-stamp { text-decoration: none; }
+.stamp-ring {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--stamp);
+  color: var(--stamp);
+  font-family: var(--font-pixel);
+  font-size: 0.65rem;
+  transform: rotate(-8deg);
+}
+
+.menu-principal {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+.menu-principal a {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 600;
+  position: relative;
+}
+.menu-principal a::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: -4px;
+  width: 0; height: 2px;
+  background: var(--stamp);
+  transition: width 0.2s ease;
+}
+.menu-principal a:hover::after { width: 100%; }
+
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  background: transparent;
+  border: 2px solid var(--linha);
+  border-radius: 999px;
+  padding: 0.35em 0.9em;
+  cursor: pointer;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+}
+.theme-toggle:hover { border-color: var(--teal); }
+
+/* Botão hamburguer (some em telas grandes) */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+}
+.menu-toggle span {
+  width: 24px; height: 2px;
+  background: var(--ink);
+  display: block;
+}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+.hero {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 4rem 1.25rem 5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+.hero-content { max-width: 560px; }
+.hero h1 {
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  line-height: 1.1;
+}
+.hero h1 span { color: var(--teal); }
+.hero-tagline {
+  font-size: 1.1rem;
+  color: var(--ink-suave);
+  margin-bottom: 1.5rem;
+}
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+/* Selo grande decorativo do hero: remete a um carimbo de "documento validado" */
+.hero-seal { flex-shrink: 0; }
+.seal {
+  width: 170px; height: 170px;
+  border-radius: 50%;
+  border: 3px double var(--stamp);
+  color: var(--stamp);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-pixel);
+  font-size: 0.6rem;
+  letter-spacing: 0.05em;
+  text-align: center;
+  gap: 0.4em;
+  transform: rotate(-10deg);
+}
+.seal-star { font-size: 1.4rem; }
+
+/* =========================================================
+   SEÇÕES GERAIS
+   ========================================================= */
+.secao { padding: 4rem 1.25rem; }
+.secao-alt { background: var(--surface); }
+.secao-inner { max-width: 1100px; margin: 0 auto; }
+.secao-inner-estreita { max-width: 640px; }
+
+/* ---- Sobre mim ---- */
+.sobre-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+.sobre-texto { font-size: 1.05rem; color: var(--ink); }
+.tags-hobbies {
+  list-style: none;
+  margin: 0; padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.tags-hobbies li {
+  background: var(--bg);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  padding: 0.5em 0.9em;
+  font-weight: 600;
+}
+
+/* ---- Formação: lista tipo "livro de registros" ---- */
+.lista-formacao {
+  list-style: none;
+  margin: 0; padding: 0;
+  border-top: 1px solid var(--linha);
+}
+.lista-formacao li {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.2rem;
+  padding: 1.4rem 0;
+  border-bottom: 1px solid var(--linha);
+}
+.lista-formacao h3 { margin-bottom: 0.2em; font-size: 1.15rem; }
+.lista-formacao p { margin: 0; color: var(--ink-suave); }
+
+.selo-status {
+  flex-shrink: 0;
+  font-family: var(--font-pixel);
+  font-size: 0.55rem;
+  color: #fff;
+  background: var(--teal);
+  padding: 0.5em 0.7em;
+  border-radius: var(--raio);
+  white-space: nowrap;
+}
+.selo-andamento { background: var(--amber); }
+
+/* ---- Portfólio: cartas de jogo ---- */
+.grid-portfolio {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+.card-projeto {
+  background: var(--bg);
+  border: 1px solid var(--linha);
+  padding: 1.5rem;
+  box-shadow: var(--sombra);
+  /* canto recortado, como uma carta de jogo */
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+  transition: transform 0.2s ease;
+}
+.card-projeto:hover { transform: translateY(-4px); }
+.card-destaque { border-color: var(--stamp); }
+.card-etiqueta {
+  display: inline-block;
+  font-family: var(--font-pixel);
+  font-size: 0.55rem;
+  color: var(--stamp);
+  margin-bottom: 0.8em;
+}
+.card-projeto h3 { font-size: 1.2rem; }
+.card-projeto p { color: var(--ink-suave); min-height: 3.2em; }
+.card-link {
+  display: inline-block;
+  margin-top: 0.8em;
+  font-weight: 600;
+  text-decoration: none;
+}
+.portfolio-nota {
+  margin-top: 2rem;
+  font-size: 0.85rem;
+  color: var(--ink-suave);
+}
+
+/* =========================================================
+   FORMULÁRIO DE CONTATO
+   ========================================================= */
+.form-contato { display: flex; flex-direction: column; gap: 1.3rem; margin-top: 1.5rem; }
+.campo { display: flex; flex-direction: column; gap: 0.4rem; }
+.campo label { font-weight: 600; }
+.campo input, .campo textarea {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  padding: 0.7em 0.9em;
+  border: 2px solid var(--linha);
+  border-radius: var(--raio);
+  background: var(--surface);
+  color: var(--ink);
+}
+.campo input:focus, .campo textarea:focus {
+  outline: 3px solid var(--teal);
+  outline-offset: 1px;
+  border-color: var(--teal);
+}
+/* Estado de erro, aplicado via JavaScript */
+.campo.invalido input, .campo.invalido textarea { border-color: var(--stamp); }
+.erro {
+  color: var(--stamp);
+  font-size: 0.85rem;
+  min-height: 1.1em;
+}
+
+/* =========================================================
+   MODAL DE CONFIRMAÇÃO
+   ========================================================= */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 24, 22, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 100;
+}
+.modal-overlay.ativo { opacity: 1; pointer-events: auto; }
+.modal {
+  background: var(--surface);
+  padding: 2.5rem;
+  border-radius: var(--raio);
+  max-width: 360px;
+  text-align: center;
+  box-shadow: var(--sombra);
+}
+.modal-selo {
+  width: 56px; height: 56px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  border: 3px double var(--teal);
+  color: var(--teal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+}
+
+/* =========================================================
+   RODAPÉ
+   ========================================================= */
+.site-footer {
+  text-align: center;
+  padding: 2.5rem 1.25rem;
+  border-top: 1px solid var(--linha);
+  color: var(--ink-suave);
+  font-size: 0.9rem;
+}
+.footer-selo {
+  width: 40px; height: 40px;
+  margin: 0 auto 0.8rem;
+  border-radius: 50%;
+  border: 2px solid var(--linha);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-pixel);
+  font-size: 0.55rem;
+}
+
+/* =========================================================
+   RESPONSIVO — MENU MOBILE
+   ========================================================= */
+@media (max-width: 760px) {
+  .menu-toggle { display: flex; }
+
+  .menu-principal {
+    position: absolute;
+    top: 100%; left: 0; right: 0;
+    background: var(--surface);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    border-bottom: 2px solid var(--linha);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.25s ease;
+  }
+  .menu-principal.aberto { max-height: 320px; }
+  .menu-principal a, .menu-principal .theme-toggle {
+    width: 100%;
+    padding: 1rem 1.25rem;
+    border-top: 1px solid var(--linha);
+    border-radius: 0;
+  }
+
+  .sobre-grid { grid-template-columns: 1fr; }
+  .hero { flex-direction: column; text-align: center; }
+  .hero-actions { justify-content: center; }
+}
